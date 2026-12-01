@@ -1,0 +1,16 @@
+name: publish-once
+on: workflow_dispatch
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp tmb-enterprise-llc.html index.html
+          git config user.name "bonds12"
+          git config user.email "bonds952003@gmail.com"
+          git add -A
+          git commit -m "Publish Gents & Gear build 2026-12-01 (Piscifun evergreen card)"
+          git push
