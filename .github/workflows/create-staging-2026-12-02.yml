@@ -1,0 +1,22 @@
+name: Create staging 2026-12-02
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy build to staging file
+        run: cp tmb-enterprise-llc.html staging-2026-12-02.html
+      - name: Commit staging file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add staging-2026-12-02.html
+          git commit -m "Add staging-2026-12-02.html"
+          git push
