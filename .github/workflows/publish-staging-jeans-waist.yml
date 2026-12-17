@@ -1,0 +1,22 @@
+name: Publish staging to index (jeans waist fix)
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-staging-jeans-waist.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy staging over index and remove this one-time workflow
+        run: |
+          cp tmb-enterprise-llc.html index.html
+          rm .github/workflows/publish-staging-jeans-waist.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Publish staging to index.html (jeans waist fix)'
+          git push
