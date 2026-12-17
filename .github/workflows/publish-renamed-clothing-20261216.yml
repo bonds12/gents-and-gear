@@ -1,0 +1,28 @@
+name: Publish renamed clothing
+on:
+  push:
+    paths:
+      - .github/workflows/publish-renamed-clothing-20261216.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy staging to live index
+        run: |
+          set -e
+          test -s tmb-enterprise-llc.html
+          grep -q 'Smooth Operator' tmb-enterprise-llc.html
+          grep -q 'Player' tmb-enterprise-llc.html
+          grep -q 'Mack' tmb-enterprise-llc.html
+          grep -q 'Tony' tmb-enterprise-llc.html
+          cp tmb-enterprise-llc.html index.html
+          rm .github/workflows/publish-renamed-clothing-20261216.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .github/workflows/publish-renamed-clothing-20261216.yml
+          git commit -m "Publish renamed clothing to live site"
+          git push
